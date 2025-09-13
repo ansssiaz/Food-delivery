@@ -1,4 +1,4 @@
-package com.ansssiaz.fooddelivery.ui.theme
+package com.ansssiaz.component.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme

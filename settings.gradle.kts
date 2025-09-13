@@ -1,5 +1,8 @@
 @file:Suppress("UnstableApiUsage")
 
+include(":component:theme")
+
+
 pluginManagement {
     repositories {
         google {

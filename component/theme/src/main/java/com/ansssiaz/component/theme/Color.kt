@@ -1,4 +1,4 @@
-package com.ansssiaz.fooddelivery.ui.theme
+package com.ansssiaz.component.theme
 
 import androidx.compose.ui.graphics.Color
 
