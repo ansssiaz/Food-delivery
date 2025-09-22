@@ -1,5 +1,8 @@
 @file:Suppress("UnstableApiUsage")
 
+include(":shared")
+
+
 include(":component:theme")
 
 
