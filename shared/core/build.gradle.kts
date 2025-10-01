@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.ansssiaz.shared"
+    namespace = "com.ansssiaz.shared.core"
     compileSdk = 36
 
     defaultConfig {
@@ -39,9 +39,6 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
 
     //Работа с сетью
     implementation(libs.retrofit)

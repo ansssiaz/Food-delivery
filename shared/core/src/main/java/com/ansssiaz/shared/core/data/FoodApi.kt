@@ -1,4 +1,4 @@
-package com.ansssiaz.shared.data
+package com.ansssiaz.shared.core.data
 
 import retrofit2.http.GET
 

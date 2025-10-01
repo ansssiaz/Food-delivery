@@ -2,7 +2,7 @@ package com.ansssiaz.fooddelivery.di
 
 import BASE_URL
 import com.ansssiaz.fooddelivery.BuildConfig
-import com.ansssiaz.shared.data.FoodApi
+import com.ansssiaz.shared.core.data.FoodApi
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
 import dagger.Provides

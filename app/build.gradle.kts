@@ -47,7 +47,8 @@ android {
 
 dependencies {
     implementation(project(":component:theme"))
-    implementation(project(":shared"))
+    implementation(project(":shared:core"))
+    implementation(project(":shared:feature:welcome-screen"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -64,8 +65,6 @@ dependencies {
     ksp(libs.dagger.hilt.compiler)
 
     //Работа с сетью
-    implementation(platform(libs.okhttp.bom))
-    implementation(libs.okhttp)
     implementation(libs.logging.interceptor)
     implementation(libs.retrofit)
     implementation(libs.retrofit2.kotlinx.serialization.converter)
