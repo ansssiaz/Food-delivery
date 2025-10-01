@@ -1,5 +1,10 @@
 @file:Suppress("UnstableApiUsage")
 
+include(":shared:feature:welcome-screen")
+include(":shared:core")
+include(":component:theme")
+
+
 pluginManagement {
     repositories {
         google {

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="skip">Пропустить</string>
+    <string name="welcome">Добро пожаловать в</string>
+    <string name="sign_with_email">Зарегистрироваться по email</string>
+    <string name="snack_track_description">Любимая еда с быстрой доставкой на дом.</string>
+    <string name="already_have_account">У вас уже есть аккаунт?</string>
+    <string name="sign_with_facebook">Facebook</string>
+    <string name="sign_with_google">Google</string>
+    <string name="sign_in_title">войти</string>
+    <string name="sign_in_text_button">Войти</string>
+</resources>
