@@ -37,6 +37,7 @@ android {
 
 dependencies {
     implementation(project(":component:theme"))
+    implementation(project(":component:ui-components"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
@@ -47,5 +48,4 @@ dependencies {
     implementation(libs.androidx.foundation)
     implementation(libs.androidx.ui.tooling)
     implementation(libs.lifecycle.runtime.compose)
-    implementation(libs.accompanist.systemuicontroller)
 }

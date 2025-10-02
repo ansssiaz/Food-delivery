@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="already_have_account">У вас уже есть аккаунт?</string>
+    <string name="sign_in_text_button">Войти</string>
+    <string name="sign_up">Зарегистрироваться</string>
+    <string name="email">E-mail</string>
+    <string name="password">Пароль</string>
+    <string name="full_name">Имя</string>
+    <string name="sign_up_title">Регистрация</string>
+</resources>

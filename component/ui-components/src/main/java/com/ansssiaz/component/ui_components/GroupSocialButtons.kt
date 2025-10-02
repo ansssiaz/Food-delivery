@@ -1,4 +1,4 @@
-package com.ansssiaz.welcome_screen
+package com.ansssiaz.component.ui_components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -17,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -44,7 +45,7 @@ fun GroupSocialButtons(
 
             Text(
                 text = stringResource(id = R.string.sign_in_title),
-                color = Color.White,
+                color = color,
                 modifier = Modifier.padding(16.dp)
             )
 
@@ -85,7 +86,8 @@ fun SocialButton(
     Button(
         onClick = onClick,
         colors = ButtonDefaults.buttonColors(containerColor = Color.White),
-        shape = RoundedCornerShape(32.dp)
+        shape = RoundedCornerShape(32.dp),
+        modifier = Modifier.shadow(elevation = 4.dp, shape = RoundedCornerShape(32.dp)),
     ) {
         Row(
             modifier = Modifier.height(38.dp),
@@ -97,8 +99,9 @@ fun SocialButton(
                 modifier = Modifier.size(24.dp)
             )
             Spacer(modifier = Modifier.size(8.dp))
+            stringResource(id = title)
             Text(
-                text = stringResource(id = title),
+                text = stringResource(id = title).uppercase(),
                 color = Color.Black
             )
         }

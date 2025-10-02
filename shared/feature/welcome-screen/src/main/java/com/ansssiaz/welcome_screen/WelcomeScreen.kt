@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ansssiaz.component.theme.Orange
+import com.ansssiaz.component.ui_components.GroupSocialButtons
 
 @Composable
 fun WelcomeScreen() {

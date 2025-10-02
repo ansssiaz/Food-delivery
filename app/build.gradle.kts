@@ -49,6 +49,7 @@ dependencies {
     implementation(project(":component:theme"))
     implementation(project(":shared:core"))
     implementation(project(":shared:feature:welcome-screen"))
+    implementation(project(":shared:feature:sign-up-screen"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -59,6 +60,7 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
     implementation(libs.core.splashscreen)
+    implementation(libs.material)
 
     //DI
     implementation(libs.dagger.hilt)
