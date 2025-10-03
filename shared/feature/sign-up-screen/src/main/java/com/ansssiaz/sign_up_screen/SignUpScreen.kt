@@ -1,5 +1,12 @@
 package com.ansssiaz.sign_up_screen
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -14,15 +21,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -36,31 +43,45 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ansssiaz.component.theme.Orange
 import com.ansssiaz.component.ui_components.GroupSocialButtons
 import com.ansssiaz.component.ui_components.SnackTrackTextField
 import com.ansssiaz.feature.sign_up_screen.R
 
 @Composable
-fun SignUpScreen() {
+fun SignUpScreen(viewModel: SignUpViewModel = hiltViewModel()) {
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.White)
     ) {
-        var name by remember {
-            mutableStateOf("")
-        }
+        val errorMessage = remember { mutableStateOf<String?>(null) }
+        val isLoading = remember { mutableStateOf(false) }
 
-        var email by remember {
-            mutableStateOf("")
-        }
+        val name = viewModel.state.collectAsStateWithLifecycle().value.name
+        val email = viewModel.state.collectAsStateWithLifecycle().value.email
+        val password = viewModel.state.collectAsStateWithLifecycle().value.password
+        var passwordVisible = viewModel.state.collectAsStateWithLifecycle().value.passwordVisible
 
-        var password by remember {
-            mutableStateOf("")
-        }
+        val signUpUiState = viewModel.state.collectAsState()
+        when (signUpUiState.value.uiState) {
+            is SignUpEvent.Error -> {
+                isLoading.value = false
+                errorMessage.value = "Error"
+            }
 
-        var passwordVisible by remember { mutableStateOf(false) }
+            is SignUpEvent.Loading -> {
+                isLoading.value = true
+                errorMessage.value = null
+            }
+
+            else -> {
+                isLoading.value = false
+                errorMessage.value = null
+            }
+        }
 
         Image(
             modifier = Modifier.fillMaxSize(),
@@ -89,7 +110,7 @@ fun SignUpScreen() {
 
             SnackTrackTextField(
                 value = name,
-                onValueChange = { name = it },
+                onValueChange = { viewModel.onNameChange(it) },
                 label = {
                     Text(
                         text = stringResource(id = R.string.full_name),
@@ -103,7 +124,7 @@ fun SignUpScreen() {
 
             SnackTrackTextField(
                 value = email,
-                onValueChange = { email = it },
+                onValueChange = { viewModel.onEmailChange(it) },
                 label = {
                     Text(
                         text = stringResource(id = R.string.email),
@@ -117,7 +138,7 @@ fun SignUpScreen() {
 
             SnackTrackTextField(
                 value = password,
-                onValueChange = { password = it },
+                onValueChange = { viewModel.onPasswordChange(it) },
                 label = {
                     Text(
                         text = stringResource(id = R.string.password),
@@ -142,13 +163,33 @@ fun SignUpScreen() {
             Spacer(modifier = Modifier.size(16.dp))
 
             Button(
-                onClick = {/*TODO*/ }, modifier = Modifier.height((60.dp)),
+                onClick = { viewModel.onSignUpButtonClick() },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height((60.dp))
+                    .padding(horizontal = 65.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Orange)
             ) {
-                Text(
-                    text = stringResource(id = R.string.sign_up),
-                    modifier = Modifier.padding(horizontal = 32.dp)
-                )
+                Box {
+                    AnimatedContent(
+                        targetState = isLoading.value,
+                        transitionSpec = {
+                            fadeIn(animationSpec = tween(300)) + scaleIn(initialScale = 0.8f) togetherWith fadeOut(
+                                animationSpec = tween(300)
+                            ) + scaleOut(targetScale = 0.8f)
+                        }
+                    ) { target ->
+                        if (target) {
+                            CircularProgressIndicator(
+                                color = Color.White
+                            )
+                        } else {
+                            Text(
+                                text = stringResource(id = R.string.sign_up)
+                            )
+                        }
+                    }
+                }
             }
 
             Spacer(modifier = Modifier.size(16.dp))
