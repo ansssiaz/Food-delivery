@@ -1,5 +1,6 @@
 package com.ansssiaz.sign_up_screen
 
+import android.widget.Toast
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -27,6 +28,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,6 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -49,6 +52,7 @@ import com.ansssiaz.component.theme.Orange
 import com.ansssiaz.component.ui_components.GroupSocialButtons
 import com.ansssiaz.component.ui_components.SnackTrackTextField
 import com.ansssiaz.feature.sign_up_screen.R
+import kotlinx.coroutines.flow.collectLatest
 
 @Composable
 fun SignUpScreen(viewModel: SignUpViewModel = hiltViewModel()) {
@@ -63,7 +67,7 @@ fun SignUpScreen(viewModel: SignUpViewModel = hiltViewModel()) {
         val name = viewModel.state.collectAsStateWithLifecycle().value.name
         val email = viewModel.state.collectAsStateWithLifecycle().value.email
         val password = viewModel.state.collectAsStateWithLifecycle().value.password
-        var passwordVisible = viewModel.state.collectAsStateWithLifecycle().value.passwordVisible
+        val passwordVisible = viewModel.state.collectAsStateWithLifecycle().value.passwordVisible
 
         val signUpUiState = viewModel.state.collectAsState()
         when (signUpUiState.value.uiState) {
@@ -80,6 +84,20 @@ fun SignUpScreen(viewModel: SignUpViewModel = hiltViewModel()) {
             else -> {
                 isLoading.value = false
                 errorMessage.value = null
+            }
+        }
+
+        val context = LocalContext.current
+
+        LaunchedEffect(true) {
+            viewModel.navigationEvent.collectLatest { event ->
+                when (event) {
+                    SignUpViewModel.SignUpNavigationEvent.NavigateToHome -> Toast.makeText(
+                        context, "Sign up successful", Toast.LENGTH_SHORT
+                    ).show()
+
+                    SignUpViewModel.SignUpNavigationEvent.NavigateToLogin -> {}
+                }
             }
         }
 
@@ -113,8 +131,7 @@ fun SignUpScreen(viewModel: SignUpViewModel = hiltViewModel()) {
                 onValueChange = { viewModel.onNameChange(it) },
                 label = {
                     Text(
-                        text = stringResource(id = R.string.full_name),
-                        color = Color.Gray
+                        text = stringResource(id = R.string.full_name), color = Color.Gray
                     )
                 },
                 modifier = Modifier
@@ -127,8 +144,7 @@ fun SignUpScreen(viewModel: SignUpViewModel = hiltViewModel()) {
                 onValueChange = { viewModel.onEmailChange(it) },
                 label = {
                     Text(
-                        text = stringResource(id = R.string.email),
-                        color = Color.Gray
+                        text = stringResource(id = R.string.email), color = Color.Gray
                     )
                 },
                 modifier = Modifier
@@ -141,8 +157,7 @@ fun SignUpScreen(viewModel: SignUpViewModel = hiltViewModel()) {
                 onValueChange = { viewModel.onPasswordChange(it) },
                 label = {
                     Text(
-                        text = stringResource(id = R.string.password),
-                        color = Color.Gray
+                        text = stringResource(id = R.string.password), color = Color.Gray
                     )
                 },
                 modifier = Modifier
@@ -150,17 +165,18 @@ fun SignUpScreen(viewModel: SignUpViewModel = hiltViewModel()) {
                     .height(60.dp),
                 visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                 trailingIcon = {
-                    IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                    IconButton(onClick = { viewModel.onPasswordVisibleChange(!passwordVisible) }) {
                         Icon(
                             painter = painterResource(id = R.drawable.ic_eye),
                             contentDescription = null,
                             modifier = Modifier.size(24.dp)
                         )
                     }
-                }
-            )
+                })
 
             Spacer(modifier = Modifier.size(16.dp))
+
+            Text(text = errorMessage.value ?: "", color = Color.Red)
 
             Button(
                 onClick = { viewModel.onSignUpButtonClick() },
@@ -172,13 +188,11 @@ fun SignUpScreen(viewModel: SignUpViewModel = hiltViewModel()) {
             ) {
                 Box {
                     AnimatedContent(
-                        targetState = isLoading.value,
-                        transitionSpec = {
+                        targetState = isLoading.value, transitionSpec = {
                             fadeIn(animationSpec = tween(300)) + scaleIn(initialScale = 0.8f) togetherWith fadeOut(
                                 animationSpec = tween(300)
                             ) + scaleOut(targetScale = 0.8f)
-                        }
-                    ) { target ->
+                        }) { target ->
                         if (target) {
                             CircularProgressIndicator(
                                 color = Color.White
