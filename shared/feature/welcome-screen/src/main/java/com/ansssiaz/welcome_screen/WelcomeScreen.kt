@@ -36,10 +36,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.ansssiaz.component.theme.Orange
+import com.ansssiaz.component.ui_components.GroupSocialButtons
+import com.ansssiaz.shared.core.LogIn
+import com.ansssiaz.shared.core.SignUp
 
 @Composable
-fun WelcomeScreen() {
+fun WelcomeScreen(navController: NavController) {
     val imageSize = remember {
         mutableStateOf(IntSize.Zero)
     }
@@ -128,7 +133,7 @@ fun WelcomeScreen() {
             Spacer(modifier = Modifier.size(16.dp))
 
             Button(
-                onClick = {/*TODO*/ },
+                onClick = { navController.navigate(SignUp) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(54.dp),
@@ -146,7 +151,10 @@ fun WelcomeScreen() {
                     fontSize = 16.sp
                 )
 
-                TextButton(onClick = {/*TODO*/ }, contentPadding = PaddingValues(0.dp)) {
+                TextButton(
+                    onClick = { navController.navigate(LogIn) },
+                    contentPadding = PaddingValues(0.dp)
+                ) {
                     Text(
                         text = stringResource(id = R.string.sign_in_text_button),
                         color = Color.White,
@@ -162,5 +170,5 @@ fun WelcomeScreen() {
 @Preview(showBackground = true)
 @Composable
 fun WelcomeScreenPreview() {
-    WelcomeScreen()
+    WelcomeScreen(rememberNavController())
 }

@@ -1,8 +1,11 @@
 package com.ansssiaz.shared.core.data
 
-import retrofit2.http.GET
+import com.ansssiaz.shared.core.data.models.SignUpRequest
+import com.ansssiaz.shared.core.data.models.SignUpResponse
+import retrofit2.http.Body
+import retrofit2.http.POST
 
 interface FoodApi {
-    @GET("food")
-    suspend fun getFood(): List<String>
+    @POST("auth/signup")
+    suspend fun signUp(@Body request: SignUpRequest): SignUpResponse
 }

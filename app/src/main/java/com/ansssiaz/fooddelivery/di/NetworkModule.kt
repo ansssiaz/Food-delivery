@@ -1,6 +1,6 @@
 package com.ansssiaz.fooddelivery.di
 
-import BASE_URL
+import com.ansssiaz.shared.core.BASE_URL
 import com.ansssiaz.fooddelivery.BuildConfig
 import com.ansssiaz.shared.core.data.FoodApi
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory

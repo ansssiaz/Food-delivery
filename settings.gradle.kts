@@ -1,6 +1,8 @@
 @file:Suppress("UnstableApiUsage")
 
+include(":component:ui-components")
 include(":shared:feature:welcome-screen")
+include(":shared:feature:sign-up-screen")
 include(":shared:core")
 include(":component:theme")
 
