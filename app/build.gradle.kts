@@ -61,6 +61,7 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.core.splashscreen)
     implementation(libs.material)
+    implementation(libs.androidx.hilt.navigation.compose)
 
     //DI
     implementation(libs.dagger.hilt)

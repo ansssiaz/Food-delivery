@@ -70,8 +70,14 @@ class SignUpViewModel @Inject constructor(val repository: UserRepository) : View
         }
     }
 
+    fun onLogInClick() {
+        viewModelScope.launch {
+            _navigationEvent.emit(SignUpNavigationEvent.NavigateToLogIn)
+        }
+    }
+
     sealed class SignUpNavigationEvent {
-        object NavigateToLogin : SignUpNavigationEvent()
+        object NavigateToLogIn : SignUpNavigationEvent()
         object NavigateToHome : SignUpNavigationEvent()
     }
 }

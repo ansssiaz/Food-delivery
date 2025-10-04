@@ -1,6 +1,5 @@
 package com.ansssiaz.sign_up_screen
 
-import android.widget.Toast
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -36,7 +35,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -48,14 +46,22 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.ansssiaz.component.theme.Orange
 import com.ansssiaz.component.ui_components.GroupSocialButtons
 import com.ansssiaz.component.ui_components.SnackTrackTextField
 import com.ansssiaz.feature.sign_up_screen.R
+import com.ansssiaz.shared.core.Home
+import com.ansssiaz.shared.core.LogIn
+import com.ansssiaz.shared.core.Welcome
 import kotlinx.coroutines.flow.collectLatest
 
 @Composable
-fun SignUpScreen(viewModel: SignUpViewModel = hiltViewModel()) {
+fun SignUpScreen(
+    navController: NavController,
+    viewModel: SignUpViewModel = hiltViewModel()
+) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -87,16 +93,20 @@ fun SignUpScreen(viewModel: SignUpViewModel = hiltViewModel()) {
             }
         }
 
-        val context = LocalContext.current
-
         LaunchedEffect(true) {
             viewModel.navigationEvent.collectLatest { event ->
                 when (event) {
-                    SignUpViewModel.SignUpNavigationEvent.NavigateToHome -> Toast.makeText(
-                        context, "Sign up successful", Toast.LENGTH_SHORT
-                    ).show()
+                    SignUpViewModel.SignUpNavigationEvent.NavigateToHome -> {
+                        navController.navigate(Home) {
+                            popUpTo(Welcome) {
+                                inclusive = true
+                            }
+                        }
+                    }
 
-                    SignUpViewModel.SignUpNavigationEvent.NavigateToLogin -> {}
+                    SignUpViewModel.SignUpNavigationEvent.NavigateToLogIn -> {
+                        navController.navigate(LogIn)
+                    }
                 }
             }
         }
@@ -217,7 +227,10 @@ fun SignUpScreen(viewModel: SignUpViewModel = hiltViewModel()) {
                     fontSize = 16.sp
                 )
 
-                TextButton(onClick = {/*TODO*/ }, contentPadding = PaddingValues(0.dp)) {
+                TextButton(
+                    onClick = { viewModel.onLogInClick() },
+                    contentPadding = PaddingValues(0.dp)
+                ) {
                     Text(
                         text = stringResource(id = R.string.sign_in_text_button),
                         color = Orange,
@@ -237,5 +250,5 @@ fun SignUpScreen(viewModel: SignUpViewModel = hiltViewModel()) {
 @Preview(showBackground = true)
 @Composable
 fun PreviewSignUpScreen() {
-    SignUpScreen()
+    SignUpScreen(rememberNavController())
 }

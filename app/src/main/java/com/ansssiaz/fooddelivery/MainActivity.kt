@@ -13,12 +13,21 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.animation.doOnEnd
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.ansssiaz.component.theme.FoodDeliveryTheme
+import com.ansssiaz.shared.core.Home
+import com.ansssiaz.shared.core.LogIn
+import com.ansssiaz.shared.core.SignUp
+import com.ansssiaz.shared.core.Welcome
 import com.ansssiaz.sign_up_screen.SignUpScreen
+import com.ansssiaz.welcome_screen.WelcomeScreen
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -63,12 +72,42 @@ class MainActivity : ComponentActivity() {
         setContent {
             FoodDeliveryTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Box(modifier = Modifier.padding(innerPadding)) {
-                        SignUpScreen()
+                    val navController = rememberNavController()
+                    NavHost(
+                        navController = navController,
+                        startDestination = Welcome,
+                        modifier = Modifier.padding(innerPadding)
+                    ) {
+                        composable<Welcome> {
+                            WelcomeScreen(navController)
+                        }
+
+                        composable<SignUp> {
+                            SignUpScreen(navController)
+                        }
+
+                        composable<LogIn> {
+                            Box(
+                                modifier = Modifier.fillMaxSize(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(text = "Log In screen")
+                            }
+                        }
+
+                        composable<Home> {
+                            Box(
+                                modifier = Modifier.fillMaxSize(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(text = "Home screen")
+                            }
+                        }
                     }
                 }
             }
         }
+
         CoroutineScope(Dispatchers.IO).launch {
             delay(2000)
             showSplashScreen = false
